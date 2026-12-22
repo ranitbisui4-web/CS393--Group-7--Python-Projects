@@ -2,10 +2,8 @@ import heapq
 from collections import deque
 
 
-# ---------------- SAMPLE ROAD DATA ----------------
 
-# Format:
-# (From, To, Distance, Time, Wheelchair Accessible)
+
 
 SAMPLE_ROADS = [
     ("Main Gate", "CSE", 120, 2, True),
@@ -18,11 +16,11 @@ SAMPLE_ROADS = [
 
 campus = {}
 
-# Store blocked roads
+
 blocked = set()
 
 
-# ---------------- GRAPH FUNCTIONS ----------------
+
 
 def add_road(a, b, distance, time, accessible):
 
@@ -55,11 +53,11 @@ def can_use(a, b, wheelchair):
     return True
 
 
-# ---------------- DIJKSTRA ALGORITHM ----------------
+
 
 def dijkstra(start, end, wheelchair):
 
-    # Priority queue
+    
     queue = [(0, [start])]
 
     visited = set()
@@ -70,7 +68,7 @@ def dijkstra(start, end, wheelchair):
 
         current = path[-1]
 
-        # Destination reached
+       
         if current == end:
             return path
 
@@ -79,7 +77,7 @@ def dijkstra(start, end, wheelchair):
 
         visited.add(current)
 
-        # Check connected locations
+      
         for place, road in campus[current].items():
 
             if place not in visited:
@@ -98,7 +96,6 @@ def dijkstra(start, end, wheelchair):
     return None
 
 
-# ---------------- BFS ALGORITHM ----------------
 
 def bfs(start, end, wheelchair):
 
@@ -132,11 +129,9 @@ def bfs(start, end, wheelchair):
     return None
 
 
-# ---------------- MANDATORY LOCATION FUNCTION ----------------
 
 def make_route(start, end, stops, wheelchair, finder):
 
-    # Combine all required locations
     points = [start] + stops + [end]
 
     route = [start]
@@ -151,13 +146,13 @@ def make_route(start, end, stops, wheelchair, finder):
         if part is None:
             return None
 
-        # Avoid repeating connecting location
+       
         route += part[1:]
 
     return route
 
 
-# ---------------- DISTANCE AND TIME ----------------
+
 
 def calculate_details(path):
 
@@ -177,13 +172,12 @@ def calculate_details(path):
     return total_distance, total_time
 
 
-# ---------------- ALTERNATIVE ROUTE ----------------
+
 
 def backup_route(route, start, end, stops, wheelchair):
 
     options = []
 
-    # Temporarily block each road of shortest route
     for a, b in zip(route, route[1:]):
 
         road = frozenset((a, b))
@@ -202,7 +196,7 @@ def backup_route(route, start, end, stops, wheelchair):
     if not options:
         return None
 
-    # Select the shortest alternative
+    
     best = min(
         options,
         key=lambda p: calculate_details(p)[0]
@@ -211,7 +205,7 @@ def backup_route(route, start, end, stops, wheelchair):
     return best
 
 
-# ---------------- PRINT ROUTE ----------------
+
 
 def print_route(title, path):
 
@@ -231,7 +225,7 @@ def print_route(title, path):
     )
 
 
-# ---------------- SHOW RESULT ----------------
+
 
 def show_result(query, heading):
 
@@ -241,7 +235,7 @@ def show_result(query, heading):
     print(heading)
     print("================================")
 
-    # Find shortest distance route
+   
     shortest = make_route(
         start, end, stops, wheelchair, dijkstra
     )
@@ -254,7 +248,7 @@ def show_result(query, heading):
 
     print_route("SHORTEST ROUTE", shortest)
 
-    # Find minimum-road route
+    
     fewest = make_route(
         start, end, stops, wheelchair, bfs
     )
@@ -274,7 +268,7 @@ def show_result(query, heading):
 
     else:
 
-        # Find another possible shortest-distance route
+        
         other = backup_route(
             shortest, start, end, stops, wheelchair
         )
@@ -291,7 +285,7 @@ def show_result(query, heading):
             print("No alternative route exists.")
 
 
-# ---------------- DISPLAY CAMPUS ----------------
+
 
 
 def show_campus():
@@ -300,7 +294,7 @@ def show_campus():
     print("                         AVAILABLE ROADS")
     print("=" * 85)
 
-    # Table headings
+    
     print(
         f"{'From':<14}"
         f"{'To':<14}"
@@ -314,7 +308,7 @@ def show_campus():
 
     shown = set()
 
-    # Display each road only once
+    
     for a in campus:
 
         for b, road in campus[a].items():
@@ -340,7 +334,7 @@ def show_campus():
             else:
                 status = "OPEN"
 
-            # Print aligned table row
+            
             print(
                 f"{a:<14}"
                 f"{b:<14}"
@@ -352,7 +346,7 @@ def show_campus():
 
     print("=" * 85)
 
-# ---------------- INPUT FUNCTIONS ----------------
+
 
 
 def find_place(name):
@@ -452,7 +446,6 @@ def ask_number(prompt):
         print("Enter a positive whole number.")
 
 
-# ---------------- ADD NEW ROAD ----------------
 
 def new_road():
 
@@ -496,11 +489,10 @@ def new_road():
     print("New road added successfully!")
 
 
-# ---------------- MAIN PROGRAM ----------------
 
 def main():
 
-    # Load sample roads
+    
     for road in SAMPLE_ROADS:
 
         add_road(*road)
@@ -531,17 +523,17 @@ def main():
 
         choice = input("\nEnter your choice: ").strip()
 
-        # OPTION 1
+       
         if choice == "1":
 
             show_campus()
 
-        # OPTION 2
+        
         elif choice == "2":
 
             new_road()
 
-        # OPTION 3
+       
         elif choice == "3":
 
             print("\n========== FIND ROUTE ==========")
@@ -558,7 +550,7 @@ def main():
 
             stops = ask_stops()
 
-            # Check invalid mandatory stops
+            
             if start in stops or end in stops:
 
                 print("Start or destination cannot be a mandatory stop!")
@@ -578,7 +570,7 @@ def main():
 
             show_result(last_query, "ROUTE RESULT")
 
-        # OPTION 4 AND 5
+        
         elif choice == "4" or choice == "5":
 
             print("\n========== ROAD MANAGEMENT ==========")
@@ -619,7 +611,7 @@ def main():
 
                     print("Road unblocked successfully!")
 
-            # Automatically recalculate previous route
+            
             if last_query is not None:
 
                 show_result(
@@ -627,7 +619,7 @@ def main():
                     "UPDATED ROUTE AFTER ROAD CHANGE"
                 )
 
-        # OPTION 6
+        
         elif choice == "6":
 
             print("\nThank you for using Campus Navigation System!")
@@ -639,7 +631,7 @@ def main():
             print("Invalid choice! Please enter 1 to 6.")
 
 
-# ---------------- START PROGRAM ----------------
+
 
 if __name__ == "__main__":
 

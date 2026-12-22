@@ -29,7 +29,7 @@ CS393--Group-7--Python-Projects/
 │   └── Student_Management_Report.pdf      (Sections 1–11)
 └── Campus Navigation System/
     ├── README.md                          (Project 2 guide)
-    ├── campas_navigation_system.py        (646 lines)
+    ├── campas_navigation_system.py        (638 lines)
     └── Campus_Navigation_Report.pdf       (Sections 1–11)
 ```
 
@@ -39,7 +39,7 @@ CS393--Group-7--Python-Projects/
 | :--- | :--- | :--- |
 | **Group Presentation** | 21-slide presentation covering both CS 393 projects | [Group_Presentation.pdf](./Presentation/Group_Presentation.pdf) |
 | **Project 1: Student Management System** | Schema-driven CRUD console app using nested dictionaries (92 lines, zero imports) | [Guide](./Student%20Management%20System/README.md) · [Code](./Student%20Management%20System/student_managment_system.py) · [Report](./Student%20Management%20System/Student_Management_Report.pdf) |
-| **Project 2: Campus Navigation System** | Multi-algorithm weighted graph router using Dijkstra (`heapq`) and BFS (`collections.deque`) (646 lines, standard library only) | [Guide](./Campus%20Navigation%20System/README.md) · [Code](./Campus%20Navigation%20System/campas_navigation_system.py) · [Report](./Campus%20Navigation%20System/Campus_Navigation_Report.pdf) |
+| **Project 2: Campus Navigation System** | Multi-algorithm weighted graph router using Dijkstra (`heapq`) and BFS (`collections.deque`) (638 lines, standard library only) | [Guide](./Campus%20Navigation%20System/README.md) · [Code](./Campus%20Navigation%20System/campas_navigation_system.py) · [Report](./Campus%20Navigation%20System/Campus_Navigation_Report.pdf) |
 
 ## Quick Start
 

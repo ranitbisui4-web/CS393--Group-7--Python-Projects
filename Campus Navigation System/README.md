@@ -2,7 +2,7 @@
 
 A multi-algorithm weighted graph routing console application built in pure standard-library Python. It models campus locations and two-way roads as a bidirectional graph, finds optimal and alternative routes, supports wheelchair-accessible filtering and mandatory stops, and automatically recalculates routes when roads are blocked or reopened.
 
-- **Source Code:** [campas_navigation_system.py](./campas_navigation_system.py) (646 lines, standard library only: `heapq`, `collections.deque`)
+- **Source Code:** [campas_navigation_system.py](./campas_navigation_system.py) (638 lines, standard library only: `heapq`, `collections.deque`)
 - **Project Report:** [Campus_Navigation_Report.pdf](./Campus_Navigation_Report.pdf) (Sections 1–11)
 - **Course:** Python Lab (CS 393) — Group 7, Dr. B. C. Roy Engineering College, Durgapur
 
